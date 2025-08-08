@@ -1,0 +1,9 @@
+{
+  "cloudAccountId": 1,
+  "cloudProvider": "aws",
+  "cloudRegion": "us-east-1",
+  "cloudResourceGroup": "",
+  "stackName": "stack-A",
+  "subnetCidr": "10.0.1.0/24",
+  "vpcId": "vpc-00f64b0ce5d073842"
+}

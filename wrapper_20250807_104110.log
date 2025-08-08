@@ -1,0 +1,29 @@
+2025-08-07 10:41:10,028 [INFO] [execute] Wrapper started
+2025-08-07 10:41:10,029 [DEBUG] [load_input_data] Loading input from input.json
+2025-08-07 10:41:10,035 [INFO] [load_input_data] Loaded 1 VPC entry(ies) from input
+2025-08-07 10:41:10,036 [INFO] [execute] Processing VPC index 0: vpc-1
+2025-08-07 10:41:10,036 [DEBUG] [write_vpc_data_file] Writing VPC data to vpc_data_0.json
+2025-08-07 10:41:10,037 [INFO] [run_pytest] Running: pytest /home/shreyo/vrouter_creation_pytest/features/create_vpc.feature --disable-warnings -v
+2025-08-07 10:41:10,352 [DEBUG] [run_pytest] STDOUT:
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.4.1, pluggy-1.6.0 -- /home/shreyo/vrouter_creation_pytest/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/shreyo/vrouter_creation_pytest
+plugins: bdd-8.1.0
+collecting ... collected 0 items
+
+============================ no tests ran in 0.01s =============================
+
+2025-08-07 10:41:10,353 [DEBUG] [run_pytest] STDERR:
+ERROR: not found: /home/shreyo/vrouter_creation_pytest/features/create_vpc.feature
+(no match in any of [<Dir features>])
+
+
+2025-08-07 10:41:10,353 [ERROR] [run_pytest] Pytest execution FAILED
+2025-08-07 10:41:10,353 [ERROR] [execute] Wrapper failed: Test execution failed
+Traceback (most recent call last):
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 81, in execute
+    self.run_pytest(data_file)
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 70, in run_pytest
+    raise RuntimeError("Test execution failed")
+RuntimeError: Test execution failed

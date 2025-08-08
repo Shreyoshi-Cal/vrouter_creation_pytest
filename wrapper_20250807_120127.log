@@ -1,0 +1,66 @@
+2025-08-07 12:01:27,199 [INFO] [execute] Wrapper started
+2025-08-07 12:01:27,200 [DEBUG] [load_input_data] Loading input from input.json
+2025-08-07 12:01:27,200 [INFO] [load_input_data] Loaded 1 VPC entry(ies) from input
+2025-08-07 12:01:27,201 [INFO] [execute] Processing VPC index 0: vpc-1
+2025-08-07 12:01:27,201 [DEBUG] [write_vpc_data_file] Writing VPC data to vpc_data_0.json
+2025-08-07 12:01:27,202 [INFO] [run_pytest] Running: pytest tests/test_vpc_creation.py --disable-warnings -v
+2025-08-07 12:01:27,789 [DEBUG] [run_pytest] STDOUT:
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.4.1, pluggy-1.6.0 -- /home/shreyo/vrouter_creation_pytest/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/shreyo/vrouter_creation_pytest
+plugins: bdd-8.1.0
+collecting ... collected 1 item
+
+tests/test_vpc_creation.py::test_create_vpc FAILED                       [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_create_vpc ________________________________
+
+fixturefunc = <function vpc_data at 0x7f095a40c310>
+request = <FixtureRequest for <Function test_create_vpc>>, kwargs = {}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+
+.venv/lib/python3.10/site-packages/_pytest/fixtures.py:929: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @given("a VPC input json file")
+    def vpc_data():
+        data_file = os.getenv("TEST_DATA_FILE")
+        print(f"[DEBUG] @given step called, TEST_DATA_FILE={data_file}, exists={os.path.exists(data_file) if data_file else None}")
+        if not data_file or not os.path.exists(data_file):
+>           raise FileNotFoundError(f"TEST_DATA_FILE environment variable not found or file missing: {data_file}")
+E           FileNotFoundError: TEST_DATA_FILE environment variable not found or file missing: None
+
+tests/test_vpc_creation.py:30: FileNotFoundError
+----------------------------- Captured stdout call -----------------------------
+[DEBUG] @given step called, TEST_DATA_FILE=None, exists=None
+=========================== short test summary info ============================
+FAILED tests/test_vpc_creation.py::test_create_vpc - FileNotFoundError: TEST_...
+============================== 1 failed in 0.18s ===============================
+
+2025-08-07 12:01:27,796 [DEBUG] [run_pytest] STDERR:
+
+2025-08-07 12:01:27,796 [ERROR] [run_pytest] Pytest execution FAILED
+2025-08-07 12:01:27,796 [ERROR] [execute] Wrapper failed: Test execution failed
+Traceback (most recent call last):
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 81, in execute
+    self.run_pytest(data_file)
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 70, in run_pytest
+    raise RuntimeError("Test execution failed")
+RuntimeError: Test execution failed

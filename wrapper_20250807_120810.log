@@ -1,0 +1,106 @@
+2025-08-07 12:08:10,396 [INFO] [execute] Wrapper started
+2025-08-07 12:08:10,396 [DEBUG] [load_input_data] Loading input from input.json
+2025-08-07 12:08:10,396 [INFO] [load_input_data] Loaded 1 VPC entry(ies) from input
+2025-08-07 12:08:10,396 [INFO] [execute] Processing VPC index 0: vpc-1
+2025-08-07 12:08:10,396 [DEBUG] [write_vpc_data_file] Writing VPC data to vpc_data_0.json
+2025-08-07 12:08:10,397 [INFO] [run_pytest] Running: pytest tests/test_vpc_creation.py --disable-warnings -v
+2025-08-07 12:08:11,038 [DEBUG] [run_pytest] STDOUT:
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.4.1, pluggy-1.6.0 -- /home/shreyo/vrouter_creation_pytest/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/shreyo/vrouter_creation_pytest
+plugins: bdd-8.1.0
+collecting ... collected 1 item
+
+tests/test_vpc_creation.py::test_create_vpc FAILED                       [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_create_vpc ________________________________
+
+fixturefunc = <function call_vpc_api at 0x7fa9863383a0>
+request = <FixtureRequest for <Function test_create_vpc>>
+kwargs = {'vpc_data': {'cidrBlock': '10.0.0.0/16', 'cloudAccountId': 1, 'cloudProvider': 'aws', 'cloudRegion': 'us-east-1', ...}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+
+.venv/lib/python3.10/site-packages/_pytest/fixtures.py:929: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vpc_creation.py:46: in call_vpc_api
+    response.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [400]>
+
+    def raise_for_status(self):
+        """Raises :class:`HTTPError`, if one occurred."""
+    
+        http_error_msg = ""
+        if isinstance(self.reason, bytes):
+            # We attempt to decode utf-8 first because some servers
+            # choose to localize their reason strings. If the string
+            # isn't utf-8, we fall back to iso-8859-1 for all other
+            # encodings. (See PR #3538)
+            try:
+                reason = self.reason.decode("utf-8")
+            except UnicodeDecodeError:
+                reason = self.reason.decode("iso-8859-1")
+        else:
+            reason = self.reason
+    
+        if 400 <= self.status_code < 500:
+            http_error_msg = (
+                f"{self.status_code} Client Error: {reason} for url: {self.url}"
+            )
+    
+        elif 500 <= self.status_code < 600:
+            http_error_msg = (
+                f"{self.status_code} Server Error: {reason} for url: {self.url}"
+            )
+    
+        if http_error_msg:
+>           raise HTTPError(http_error_msg, response=self)
+E           requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http://3.111.234.240:8081/cloud/vpc
+
+.venv/lib/python3.10/site-packages/requests/models.py:1026: HTTPError
+----------------------------- Captured stdout call -----------------------------
+[DEBUG] @given step called, TEST_DATA_FILE=/home/shreyo/vrouter_creation_pytest/vpc_data_0.json, exists=True
+[DEBUG] @given step called, TEST_DATA_FILE=/home/shreyo/vrouter_creation_pytest/vpc_data_0.json, exists=True
+[DEBUG] @when step called, vpc_data={'cidrBlock': '10.0.0.0/16', 'cloudAccountId': 1, 'cloudProvider': 'aws', 'cloudRegion': 'us-east-1', 'cloudResourceGroup': '', 'name': 'vpc-1', 'stackName': 'stack-A', 'workloadsubnets': [{'cloudAccountId': 1, 'cloudProvider': 'aws', 'cloudRegion': 'us-east-1', 'cloudResourceGroup': '', 'stackName': 'stack-A', 'subnetCidr': '10.0.1.0/24', 'vpcId': ''}, {'cloudAccountId': 1, 'cloudProvider': 'aws', 'cloudRegion': 'us-east-1', 'cloudResourceGroup': '', 'stackName': 'stack-A', 'subnetCidr': '10.0.2.0/24', 'vpcId': ''}]}
+[DEBUG] Posting to URL: http://3.111.234.240:8081/cloud/vpc
+[DEBUG] Exception during API call: 400 Client Error: Bad Request for url: http://3.111.234.240:8081/cloud/vpc
+------------------------------ Captured log call -------------------------------
+ERROR    tests.test_vpc_creation:test_vpc_creation.py:59 Exception during VPC creation: 400 Client Error: Bad Request for url: http://3.111.234.240:8081/cloud/vpc
+Traceback (most recent call last):
+  File "/home/shreyo/vrouter_creation_pytest/tests/test_vpc_creation.py", line 46, in call_vpc_api
+    response.raise_for_status()
+  File "/home/shreyo/vrouter_creation_pytest/.venv/lib/python3.10/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http://3.111.234.240:8081/cloud/vpc
+=========================== short test summary info ============================
+FAILED tests/test_vpc_creation.py::test_create_vpc - requests.exceptions.HTTP...
+============================== 1 failed in 0.27s ===============================
+
+2025-08-07 12:08:11,038 [DEBUG] [run_pytest] STDERR:
+
+2025-08-07 12:08:11,039 [ERROR] [run_pytest] Pytest execution FAILED
+2025-08-07 12:08:11,039 [ERROR] [execute] Wrapper failed: Test execution failed
+Traceback (most recent call last):
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 81, in execute
+    self.run_pytest(data_file)
+  File "/home/shreyo/vrouter_creation_pytest/wrapper.py", line 70, in run_pytest
+    raise RuntimeError("Test execution failed")
+RuntimeError: Test execution failed

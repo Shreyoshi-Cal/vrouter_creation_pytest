@@ -1,0 +1,10 @@
+{
+  "cidrBlock": "10.0.0.0/16",
+  "cloudAccountId": 1,
+  "cloudProvider": "aws",
+  "cloudRegion": "us-east-1",
+  "cloudResourceGroup": "",
+  "name": "vpc-1",
+  "stackName": "stack-A",
+  "tags": {}
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "cidrBlock": "10.0.0.0/16",
+    "cloudAccountId": 1,
+    "cloudProvider": "aws",
+    "cloudRegion": "us-east-1",
+    "cloudResourceGroup": "",
+    "name": "vpc-1",
+    "stackName": "stack-A",
+    "workloadsubnets": [
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-A",
+        "subnetCidr": "10.0.1.0/24",
+        "vpcId": ""
+      },
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-A",
+        "subnetCidr": "10.0.2.0/24",
+        "vpcId": ""
+      }
+    ]
+  }
+]

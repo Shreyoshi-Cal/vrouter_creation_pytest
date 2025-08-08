@@ -1,0 +1,7 @@
+{
+  "X-Tenantid": "tata",
+  "organization-name": "caltestorg",
+  "autoDiscovery": "False",
+  "accept": "application/json",
+  "Content-Type": "application/json"
+}
