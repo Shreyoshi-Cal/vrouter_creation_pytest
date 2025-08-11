@@ -1,3 +1,5 @@
+
+
 [
   {
     "cidrBlock": "10.0.0.0/16",
@@ -13,7 +15,7 @@
         "cloudProvider": "aws",
         "cloudRegion": "us-east-1",
         "cloudResourceGroup": "",
-        "stackName": "stack-A",
+        "stackName": "stack-Z",
         "subnetCidr": "10.0.1.0/24",
         "vpcId": ""
       },
@@ -22,8 +24,75 @@
         "cloudProvider": "aws",
         "cloudRegion": "us-east-1",
         "cloudResourceGroup": "",
-        "stackName": "stack-A",
+        "stackName": "stack-B",
         "subnetCidr": "10.0.2.0/24",
+        "vpcId": ""
+      }
+    ]
+  },
+  {
+    "cidrBlock": "10.1.0.0/16",
+    "cloudAccountId": 1,
+    "cloudProvider": "aws",
+    "cloudRegion": "us-east-1",
+    "cloudResourceGroup": "",
+    "name": "vpc-2",
+    "stackName": "stack-C",
+    "workloadsubnets": [
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-X",
+        "subnetCidr": "10.1.1.0/24",
+        "vpcId": ""
+      },
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-D",
+        "subnetCidr": "10.1.2.0/24",
+        "vpcId": ""
+      }
+    ]
+  },
+  {
+    "cidrBlock": "10.2.0.0/16",
+    "cloudAccountId": 1,
+    "cloudProvider": "aws",
+    "cloudRegion": "us-east-1",
+    "cloudResourceGroup": "",
+    "name": "vpc-3",
+    "stackName": "stack-E",
+    "workloadsubnets": [
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-Y",
+        "subnetCidr": "10.2.1.0/24",
+        "vpcId": ""
+      },
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-F",
+        "subnetCidr": "10.2.2.0/24",
+        "vpcId": ""
+      },
+      {
+        "cloudAccountId": 1,
+        "cloudProvider": "aws",
+        "cloudRegion": "us-east-1",
+        "cloudResourceGroup": "",
+        "stackName": "stack-G",
+        "subnetCidr": "10.2.3.0/24",
         "vpcId": ""
       }
     ]
